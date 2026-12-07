@@ -2,12 +2,13 @@
   --bg-dark: #161c24;
   --bg-hero: #0b1d3a;
   --surface: #ffffff;
+  --surface-soft: #f8fafc;
   --text-main: #18202c;
-  --text-muted: #4b5563;
+  --text-muted: #475569;
   --text-inverse: #ffffff;
   --accent: #ffb000;
   --accent-hover: #e59e00;
-  --border-subtle: #e2e8f0;
+  --border-subtle: #cbd5e1;
 }
 
 *,
@@ -22,6 +23,7 @@ html {
 
 body {
   margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-main);
   background-color: var(--surface);
   line-height: 1.6;
@@ -35,27 +37,28 @@ nav {
   gap: 1rem;
   background-color: var(--bg-dark);
   color: var(--text-inverse);
-  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  padding: 1rem clamp(1.25rem, 5vw, 3rem);
 }
 
 .logo {
   color: var(--text-inverse);
   text-decoration: none;
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1.2rem;
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
+  gap: 1.25rem 1.75rem;
 }
 
 .nav-links a {
   color: var(--text-inverse);
   text-decoration: none;
-  padding: 0.25rem 0.125rem;
+  font-weight: 500;
+  padding: 0.25rem 0.25rem;
 }
 
 .nav-links a:hover {
@@ -65,25 +68,40 @@ nav {
 .hero {
   width: 100%;
   text-align: center;
-  background-color: var(--bg-hero);
+  background: linear-gradient(135deg, #0b1d3a 0%, #16325b 100%);
   color: var(--text-inverse);
-  padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem);
+  padding: clamp(4rem, 9vw, 6.5rem) clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.hero h1,
+.hero h2,
+.hero p {
+  color: var(--text-inverse);
+  margin-top: 0;
+}
+
+.hero p {
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.92;
 }
 
 .cta-button {
   display: inline-block;
-  margin-top: 1.25rem;
-  padding: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 0.5rem;
   background-color: var(--accent);
   color: #111111;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .cta-button:hover {
   background-color: var(--accent-hover);
+  transform: translateY(-2px);
 }
 
 .services {
@@ -92,60 +110,85 @@ nav {
   gap: 1.5rem;
   max-width: 72rem;
   margin: 0 auto;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem);
+  padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2.5rem);
 }
 
 .service-card {
-  flex: 1 1 16rem;
+  flex: 1 1 17rem;
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-  background-color: var(--surface);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 0.85rem;
+  background-color: var(--surface-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .service-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.08);
+  border-color: #94a3b8;
+  box-shadow: 0 12px 24px rgba(11, 29, 58, 0.08);
+}
+
+.service-card a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #0f4c81;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-card a:hover {
+  text-decoration: underline;
 }
 
 .about {
   max-width: 72rem;
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2rem);
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 2.5rem);
 }
 
 .about-values {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
+  align-items: stretch;
+  gap: 1rem;
   margin-top: 1.5rem;
 }
 
 .about-values > * {
+  flex: 1 1 15rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   min-width: 0;
-}
-
-.contact,
-.footer {
-  background-color: var(--bg-dark);
-  color: var(--text-inverse);
-  padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+  padding: 1rem 1.15rem;
+  border-radius: 0.75rem;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
 }
 
 .contact {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  padding: clamp(2.25rem, 5vw, 3rem) clamp(1.25rem, 5vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.6rem;
+}
+
+.contact a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
 }
 
 .footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #10141a;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 1.25rem clamp(1.25rem, 5vw, 2.5rem);
   text-align: center;
   font-size: 0.9rem;
 }
@@ -166,6 +209,7 @@ nav {
     transition: none;
   }
 
+  .cta-button:hover,
   .service-card:hover {
     transform: none;
   }
